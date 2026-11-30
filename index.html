@@ -351,7 +351,7 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
       </div>
       <div id="delProductsWrap">
         <div class="field">
-          <label>Products / &#2986;&#3018;&#2992;&#3009;&#2975;&#3021;&#2965;&#2995;&#2921;</label>
+          <label>Products / &#2986;&#3018;&#2992;&#3009;&#2975;&#3021;&#2965;&#2995;&#2992;&#3021;</label>
           <div class="search-bar"><span>&#128269;</span><input id="delProdSearch" placeholder="Search product..." oninput="renderDelProdGrid()"></div>
           <div class="prod-grid" id="delProdGrid"></div>
         </div>
@@ -571,7 +571,7 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
         <button class="btn btn-sm btn-primary" onclick="manualSync()">Sync Now</button>
       </div>
       <div class="settings-row" style="border-bottom:none">
-        <div class="desc" style="max-width:100%">Entries save locally and sync when Drive is connected. Use a separate test file name while testing so existing Drive files stay untouched.</div>
+        <div class="desc" style="max-width:100%">Once connected on all devices (same Google account), entries save locally and sync automatically every ~40 seconds, or when switching back into the app. Tap "Sync Now" any time for an immediate update.</div>
       </div>
     </div>
 
@@ -657,9 +657,9 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
 
 <script>
 /* ---------------------------------------------------------------
-   DATA LAYER (Separate test keys so old live data stays untouched)
+   DATA LAYER
 --------------------------------------------------------------- */
-const DB_KEY = 'aavin_delivery_db_v2_test';
+const DB_KEY = 'aavin_delivery_db_v1';
 const ICONS = ['\uD83E\uDD5B','\uD83E\uDDC8','\uD83E\uDDC0','\uD83C\uDF76','\uD83E\uDED9','\uD83C\uDF7C','\uD83E\uDDC3','\uD83E\uDD63','\uD83C\uDF75','\uD83E\uDED6','\uD83E\uDDC9','\uD83C\uDF66'];
 let db = loadDB();
 let selectedProdIcon = ICONS[0];
@@ -1863,7 +1863,7 @@ function buildStatementMessage(c, from, to, ob, items, topupTotal, deliveryCharg
     `\u0BAE\u0BC1\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF \u0B87\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1/Opening Balance: ${money(ob)}\n`+
     itemLines+
     (topupTotal ? `\u0B9F\u0BBE\u0BAA\u0BCD\u0B85\u0BAA\u0BCD/Top-ups received: +${money(topupTotal)}\n` : '')+
-    (deliveryCharge ? `\u0B9F\u0BC6\u0BB2\u0BBF\u0BB5\u0BB0\u0BBF \u0B95\u0B9F\u0BCD\u0B9F\u0BA3\u0BAE\u0BCD/Delivery Charge: ${money(deliveryCharge)}\n` : '')+
+    (deliveryCharge ? `\u0B9F\u0BC6\u0BB2\u0BBF\u0BB5\u0BB0\u0BBF \u0B95\u0B9F\u0BCD\u0B9F\u0BA3\u0BAE\u0BBD/Delivery Charge: ${money(deliveryCharge)}\n` : '')+
     `\n${dueOrCredit}\n\n`+
     `\u0BA4\u0BAF\u0BB5\u0BC1\u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BB5\u0BBF\u0BB0\u0BC8\u0BB5\u0BBF\u0BB2\u0BCD \u0BA8\u0BBF\u0BB2\u0BC1\u0BB5\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B95\u0BC8\u0BAF\u0BC8 \u0B9A\u0BC6\u0BB2\u0BC1\u0BA4\u0BCD\u0BA4\u0BB5\u0BC1\u0BAE\u0BCD.\nKindly settle at your convenience.\n\n`+
     `\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF!\nAavin Fresh Milk Stall - 1958`;
@@ -2520,11 +2520,11 @@ document.querySelectorAll('.overlay').forEach(o=>{
 });
 
 /* ---------------------------------------------------------------
-   GOOGLE DRIVE SYNC (Separate test file name so old file stays untouched)
+   GOOGLE DRIVE SYNC
 --------------------------------------------------------------- */
 const GOOGLE_CLIENT_ID = '598818197447-p4aiepu8sgear24hmhv0n6hbgsdarcac.apps.googleusercontent.com';
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
-const DRIVE_FILE_NAME = 'aavin_delivery_db_v2_test.json';
+const DRIVE_FILE_NAME = 'aavin_delivery_db.json';
 let tokenClient = null;
 let accessToken = null;
 let driveFileId = null;
@@ -2589,7 +2589,7 @@ function setSyncStatus(connected){
   if(connected){
     dot.className='sync-dot sync-ok';
     text.textContent = lastSyncAt ? ('Synced with Google Drive \u00B7 ' + fmtClock(lastSyncAt)) : 'Synced with Google Drive';
-    if(desc) desc.textContent='Connected - syncing test file in background';
+    if(desc) desc.textContent='Connected - syncing in background';
     if(btn) btn.textContent='Connected';
     if(headerBtn){ headerBtn.classList.add('connected'); headerBtn.classList.remove('paused'); }
     if(headerLabel) headerLabel.textContent = 'Synced';
