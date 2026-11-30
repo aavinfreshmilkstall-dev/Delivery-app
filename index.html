@@ -76,11 +76,11 @@ header.topbar .sub{
 }
 .sync-pill{
   background:rgba(255,255,255,0.15);
-  border:1px solid rgba(255,255,255,0.3);
+  border:none;
   color:#fff; font-size:11px; font-weight:600;
   padding:4px 10px; border-radius:20px;
   cursor:pointer; display:flex; align-items:center; gap:4px;
-  border:none; font-family:inherit;
+  font-family:inherit;
 }
 .sync-pill.connected{ background:rgba(95,227,154,0.25); border:1px solid rgba(95,227,154,0.5); }
 .sync-pill.paused{ background:rgba(240,168,90,0.4); border:1px solid rgba(240,168,90,0.9); }
@@ -236,10 +236,6 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
 }
 .bal-banner .lbl{color:var(--teal-dark); font-weight:600;}
 .bal-banner .val{font-weight:700;}
-.edit-banner{
-  background:var(--clay-light); color:var(--clay); font-weight:700; font-size:12.5px;
-  padding:9px 12px; border-radius:10px; margin-bottom:12px;
-}
 
 .total-strip{
   display:flex; justify-content:space-between; align-items:center;
@@ -283,12 +279,6 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
 .day-summary-row:last-child{border-bottom:none;}
 .day-summary-row .k{color:#7C8B8E;}
 .day-summary-row .v{font-weight:700;}
-
-.report-row{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line);}
-.report-row:last-child{border-bottom:none;}
-.report-row .rname{font-size:13.5px; font-weight:600;}
-.report-row .rmeta{font-size:11.5px; color:#7C8B8E; margin-top:1px;}
-.report-row .rval{font-size:14px; font-weight:700; color:var(--teal-dark);}
 
 .ledger-doc{background:var(--milk); border:1px solid var(--line); border-radius:12px; padding:12px 14px;}
 .ledger-doc-head{margin-bottom:8px; padding-bottom:8px; border-bottom:2px solid var(--teal-light);}
@@ -361,7 +351,7 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
       </div>
       <div id="delProductsWrap">
         <div class="field">
-          <label>Products / &#2986;&#3018;&#2992;&#3009;&#2975;&#3021;&#2965;&#2995;&#3021;</label>
+          <label>Products / &#2986;&#3018;&#2992;&#3009;&#2975;&#3021;&#2965;&#2995;&#2921;</label>
           <div class="search-bar"><span>&#128269;</span><input id="delProdSearch" placeholder="Search product..." oninput="renderDelProdGrid()"></div>
           <div class="prod-grid" id="delProdGrid"></div>
         </div>
@@ -382,103 +372,105 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
       <button class="btn btn-primary btn-block" id="delActionBtn" onclick="submitDelivery()">&#128190; Save Delivery</button>
     </div>
   </section>
-<!-- PRODUCTS TAB -->
-<section class="tab-panel" id="tab-products">
-  <div class="section-title">Products <span class="count" id="prodCount">0</span></div>
-  <div class="prod-grid" id="productGrid"></div>
-</section>
 
-<!-- CUSTOMERS TAB -->
-<section class="tab-panel" id="tab-customers">
-  <div class="section-title">Customers <span class="count" id="custCount">0</span></div>
-  <div class="search-bar"><span>&#128269;</span><input placeholder="Search name or phone..." oninput="renderCustomers(this.value)"></div>
-  <div class="card"><div id="customerList"></div></div>
-</section>
+  <!-- PRODUCTS TAB -->
+  <section class="tab-panel" id="tab-products">
+    <div class="section-title">Products <span class="count" id="prodCount">0</span></div>
+    <div class="prod-grid" id="productGrid"></div>
+  </section>
 
-<!-- SUBSCRIPTION TAB -->
-<section class="tab-panel" id="tab-subscription">
-  <div class="section-title">Subscription</div>
-  <div class="card">
-  <div class="field">
-  <label>Mode</label>
-  <select id="subMode" onchange="onSubModeChange()">
-    <option value="add">Add Top-up</option>
-    <option value="charge">Monthly Subscription Charge</option> <!-- ADD THIS LINE -->
-    <option value="edit">Edit Top-up</option>
-    <option value="delete">Delete Top-up</option>
-    <option value="view">View Customer Ledger</option>
-  </select>
-</div>
-    <div class="field">
-      <label>Customer</label>
-      <select id="subCustomer" onchange="onSubCustomerChange()"><option value="">-- Select --</option></select>
-    </div>
-    <div id="subEntryWrap" style="display:none">
+  <!-- CUSTOMERS TAB -->
+  <section class="tab-panel" id="tab-customers">
+    <div class="section-title">Customers <span class="count" id="custCount">0</span></div>
+    <div class="search-bar"><span>&#128269;</span><input placeholder="Search name or phone..." oninput="renderCustomers(this.value)"></div>
+    <div class="card"><div id="customerList"></div></div>
+  </section>
+
+  <!-- SUBSCRIPTION TAB -->
+  <section class="tab-panel" id="tab-subscription">
+    <div class="section-title">Subscription</div>
+    <div class="card">
       <div class="field">
-        <label id="subEntryLabel">Select Top-up</label>
-        <select id="subEntry" onchange="onSubEntryChange()"><option value="">-- Select the customer first --</option></select>
+        <label>Mode</label>
+        <select id="subMode" onchange="onSubModeChange()">
+          <option value="add">Add Top-up</option>
+          <option value="charge">Monthly Subscription Charge</option>
+          <option value="edit">Edit Top-up</option>
+          <option value="delete">Delete Top-up</option>
+          <option value="view">View Customer Ledger</option>
+        </select>
       </div>
+      <div class="field">
+        <label>Customer</label>
+        <select id="subCustomer" onchange="onSubCustomerChange()"><option value="">-- Select --</option></select>
+      </div>
+      <div id="subEntryWrap" style="display:none">
+        <div class="field">
+          <label id="subEntryLabel">Select Top-up</label>
+          <select id="subEntry" onchange="onSubEntryChange()"><option value="">-- Select the customer first --</option></select>
+        </div>
+      </div>
+      <div class="bal-banner" id="subBalBanner" style="display:none">
+        <div><div class="lbl" id="subBalCurrentLbl">Current balance</div><div class="val" id="subBalCurrent">&#8377;0</div></div>
+        <div><div class="lbl" id="subBalAfterLbl">After top-up</div><div class="val" id="subBalAfter">&#8377;0</div></div>
+      </div>
+      <div id="subFormWrap">
+        <div class="row2">
+          <div class="field"><label>Date</label><input type="date" id="subDate"></div>
+          <div class="field"><label>Amount (&#8377;)</label><input type="number" id="subAmount" placeholder="0" oninput="updateSubPreview()"></div>
+        </div>
+        <div class="field"><label>Details</label><input id="subDetails" placeholder="e.g. Monthly plan, cash paid"></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="subActionBtn" onclick="submitSubscription()">&#128190; Save Top-up</button>
     </div>
-    <div class="bal-banner" id="subBalBanner" style="display:none">
-      <div><div class="lbl" id="subBalCurrentLbl">Current balance</div><div class="val" id="subBalCurrent">&#8377;0</div></div>
-      <div><div class="lbl" id="subBalAfterLbl">After top-up</div><div class="val" id="subBalAfter">&#8377;0</div></div>
+
+    <div class="section-title" id="viewLedgerTitle" style="display:none">Customer Ledger (View Mode)</div>
+    <div class="card" id="viewLedgerCard" style="display:none">
+      <div id="viewLedgerBody"></div>
     </div>
-    <div id="subFormWrap">
+
+    <div class="section-title">Statement / Reminder</div>
+    <div class="card">
+      <div class="field">
+        <label>Customer</label>
+        <select id="stmtCustomer" onchange="onStmtCustomerChange()"><option value="">-- Select --</option></select>
+      </div>
       <div class="row2">
-        <div class="field"><label>Date</label><input type="date" id="subDate"></div>
-        <div class="field"><label>Amount (&#8377;)</label><input type="number" id="subAmount" placeholder="0" oninput="updateSubPreview()"></div>
+        <div class="field"><label>From date</label><input type="date" id="stmtFrom" onchange="onStmtRangeChange()"></div>
+        <div class="field"><label>To date</label><input type="date" id="stmtTo" onchange="onStmtRangeChange()"></div>
       </div>
-      <div class="field"><label>Details</label><input id="subDetails" placeholder="e.g. Monthly plan, cash paid"></div>
+      <div id="stmtDaysNote" style="font-size:12px; color:#7C8B8E; margin:-6px 0 12px 2px;"></div>
+      <div class="field">
+        <label>Opening Balance (&#8377;) &#8212; auto-filled, editable</label>
+        <input type="number" id="stmtOB" oninput="updateStmtTotals()">
+      </div>
+      <div class="field">
+        <label>Products &#8212; pcs PER DAY (auto-averaged from deliveries, editable) &#215; days = total</label>
+        <div class="search-bar"><span>&#128269;</span><input id="stmtProdSearch" placeholder="Search product..." oninput="renderStmtProdGrid()"></div>
+        <div class="prod-grid" id="stmtProdGrid"></div>
+      </div>
+      <div class="field">
+        <label>Delivery / Service Charge (&#8377;) &#8212; manual</label>
+        <input type="number" id="stmtDeliveryCharge" placeholder="0" oninput="updateStmtTotals()">
+      </div>
+      <div class="total-strip">
+        <div><div class="t-label">Products Total</div><div class="t-val" id="stmtProdTotal">&#8377;0</div><div class="t-label" style="margin-top:4px">Top-ups: <span id="stmtTopupTotal">&#8377;0</span></div></div>
+        <div style="text-align:right"><div class="t-label">Total Balance</div><div class="t-val" id="stmtTotal">&#8377;0</div></div>
+      </div>
+      <div class="field">
+        <label>Message (auto-built, editable before sending)</label>
+        <textarea id="stmtMessage" rows="6" placeholder="Select a customer and date range to auto-fill a statement message"></textarea>
+      </div>
+      <div style="display:flex; gap:8px">
+        <button class="btn btn-wa btn-block" onclick="sendStatement('whatsapp')">&#128242; Send WhatsApp</button>
+        <button class="btn btn-clay btn-block" onclick="sendStatement('sms')">&#128172; Send SMS</button>
+      </div>
     </div>
-    <button class="btn btn-primary btn-block" id="subActionBtn" onclick="submitSubscription()">&#128190; Save Top-up</button>
-  </div>
 
-  <div class="section-title" id="viewLedgerTitle" style="display:none">Customer Ledger (View Mode)</div>
-  <div class="card" id="viewLedgerCard" style="display:none">
-    <div id="viewLedgerBody"></div>
-  </div>
+    <div class="section-title">Sent Statements <span class="count" id="reminderCount">0</span></div>
+    <div class="card"><div id="reminderHistoryList"></div></div>
+  </section>
 
-  <div class="section-title">Statement / Reminder</div>
-  <div class="card">
-    <div class="field">
-      <label>Customer</label>
-      <select id="stmtCustomer" onchange="onStmtCustomerChange()"><option value="">-- Select --</option></select>
-    </div>
-    <div class="row2">
-      <div class="field"><label>From date</label><input type="date" id="stmtFrom" onchange="onStmtRangeChange()"></div>
-      <div class="field"><label>To date</label><input type="date" id="stmtTo" onchange="onStmtRangeChange()"></div>
-    </div>
-    <div id="stmtDaysNote" style="font-size:12px; color:#7C8B8E; margin:-6px 0 12px 2px;"></div>
-    <div class="field">
-      <label>Opening Balance (&#8377;) &#8212; auto-filled, editable</label>
-      <input type="number" id="stmtOB" oninput="updateStmtTotals()">
-    </div>
-    <div class="field">
-      <label>Products &#8212; pcs PER DAY (auto-averaged from deliveries, editable) &#215; days = total</label>
-      <div class="search-bar"><span>&#128269;</span><input id="stmtProdSearch" placeholder="Search product..." oninput="renderStmtProdGrid()"></div>
-      <div class="prod-grid" id="stmtProdGrid"></div>
-    </div>
-    <div class="field">
-      <label>Delivery / Service Charge (&#8377;) &#8212; manual</label>
-      <input type="number" id="stmtDeliveryCharge" placeholder="0" oninput="updateStmtTotals()">
-    </div>
-    <div class="total-strip">
-      <div><div class="t-label">Products Total</div><div class="t-val" id="stmtProdTotal">&#8377;0</div><div class="t-label" style="margin-top:4px">Top-ups: <span id="stmtTopupTotal">&#8377;0</span></div></div>
-      <div style="text-align:right"><div class="t-label">Total Balance</div><div class="t-val" id="stmtTotal">&#8377;0</div></div>
-    </div>
-    <div class="field">
-      <label>Message (auto-built, editable before sending)</label>
-      <textarea id="stmtMessage" rows="6" placeholder="Select a customer and date range to auto-fill a statement message"></textarea>
-    </div>
-    <div style="display:flex; gap:8px">
-      <button class="btn btn-wa btn-block" onclick="sendStatement('whatsapp')">&#128242; Send WhatsApp</button>
-      <button class="btn btn-clay btn-block" onclick="sendStatement('sms')">&#128172; Send SMS</button>
-    </div>
-  </div>
-
-  <div class="section-title">Sent Statements <span class="count" id="reminderCount">0</span></div>
-  <div class="card"><div id="reminderHistoryList"></div></div>
-</section>
   <!-- REPORTS / SETTINGS TAB -->
   <section class="tab-panel" id="tab-settings">
     <div class="section-title">Today's Summary</div>
@@ -526,12 +518,12 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
     <div class="card">
       <div class="field">
         <label>Who is using this device?</label>
-<select id="deviceRole" onchange="setDeviceRole(this.value)">
-  <option value="">-- Select --</option>
-  <option value="Nesam">My phone (Nesam)</option>
-  <option value="Wife">Wife's phone</option>
-  <option value="Shop">Shop tablet</option>
-  <option value="Laptop">Laptop</option> <
+        <select id="deviceRole" onchange="setDeviceRole(this.value)">
+          <option value="">-- Select --</option>
+          <option value="Nesam">My phone (Nesam)</option>
+          <option value="Wife">Wife's phone</option>
+          <option value="Shop">Shop tablet</option>
+          <option value="Laptop">Laptop</option>
         </select>
       </div>
     </div>
@@ -563,7 +555,7 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
 
     <div class="section-title">Balance Check</div>
     <div class="card">
-      <div class="desc" style="font-size:12px; color:#7C8B8E; margin-bottom:10px">Checks every customer: balance = top-ups - deliveries (plus any opening balance).</div>
+      <div class="desc" style="font-size:12px; color:#7C8B8E; margin-bottom:10px">Checks every customer: balance = opening + top-ups - deliveries.</div>
       <button class="btn btn-primary btn-block" onclick="runBalanceCheck()">Check all accounts</button>
       <div id="balanceCheckBody" style="margin-top:12px"></div>
     </div>
@@ -579,7 +571,7 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
         <button class="btn btn-sm btn-primary" onclick="manualSync()">Sync Now</button>
       </div>
       <div class="settings-row" style="border-bottom:none">
-        <div class="desc" style="max-width:100%">Once connected on all 3 devices (same Google account), entries save instantly on this device and pull in automatically every ~40 seconds, or the moment you switch back into the app. Tap "Sync Now" any time for an immediate update.</div>
+        <div class="desc" style="max-width:100%">Entries save locally and sync when Drive is connected. Use a separate test file name while testing so existing Drive files stay untouched.</div>
       </div>
     </div>
 
@@ -633,7 +625,7 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
       <label>Photo (optional)</label>
       <input type="file" accept="image/*" id="prodPhotoInput" class="visually-hidden-file" onchange="onProdPhotoChange(event)">
       <button type="button" class="btn btn-outline btn-sm" onclick="triggerPhotoPicker()">&#128247; Choose Photo</button>
-      <div class="field-hint">If nothing opens: this file must be hosted online (not opened from a Files app / WhatsApp preview) &#8212; open it in Chrome or Safari directly, or use an icon below instead.</div>
+      <div class="field-hint">If nothing opens: open this app directly in Chrome or Safari, or pick an icon below.</div>
       <div id="prodPhotoPreview" style="margin-top:8px"></div>
     </div>
     <div class="field">
@@ -665,9 +657,9 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
 
 <script>
 /* ---------------------------------------------------------------
-   DATA LAYER
+   DATA LAYER (Separate test keys so old live data stays untouched)
 --------------------------------------------------------------- */
-const DB_KEY = 'aavin_delivery_db_v1';
+const DB_KEY = 'aavin_delivery_db_v2_test';
 const ICONS = ['\uD83E\uDD5B','\uD83E\uDDC8','\uD83E\uDDC0','\uD83C\uDF76','\uD83E\uDED9','\uD83C\uDF7C','\uD83E\uDDC3','\uD83E\uDD63','\uD83C\uDF75','\uD83E\uDED6','\uD83E\uDDC9','\uD83C\uDF66'];
 let db = loadDB();
 let selectedProdIcon = ICONS[0];
@@ -677,6 +669,7 @@ let delPriceOverride = {};
 let delItemNames = {};
 let pendingProductContext = null;
 let editingSubscriptionId = null;
+let stmtCart = {};
 
 function emptyDB(){
   return { products: [], customers: [], subscriptions: [], deliveries: [], reminders: [], settings: {}, deleted: {}, meta:{ deviceRole:'', driveEverConnected:false } };
@@ -727,6 +720,114 @@ function showToast(msg, isError){
   window._toastTimer = setTimeout(()=>t.classList.remove('show'), isError ? 4000 : 2200);
 }
 function toast(msg){ showToast(msg, false); }
+
+/* ---------------------------------------------------------------
+   FORWARD BALANCE ENGINE (DATE + TIMESTAMP ORDER)
+--------------------------------------------------------------- */
+function ensureCustomerOpening(c){
+  if(!c) return 0;
+  if(typeof c.opening === 'number' && !isNaN(c.opening)) return round2(c.opening);
+  const st = balanceStats(c.id);
+  const inferred = round2((Number(c.balance)||0) - st.net);
+  c.opening = inferred;
+  return inferred;
+}
+
+function entrySortKey(dateStr, ts, kind){
+  const d = String(dateStr || '');
+  const t = Number(ts) || 0;
+  const k = kind === 'sub' ? 0 : 1;
+  return { d, t, k };
+}
+
+function compareSortKeys(a, b){
+  if(a.d !== b.d) return a.d < b.d ? -1 : 1;
+  if(a.t !== b.t) return a.t - b.t;
+  return a.k - b.k;
+}
+
+function computeBalanceForward(customerId, opts){
+  const c = db.customers.find(x=>x.id===customerId);
+  if(!c) return 0;
+  const opening = ensureCustomerOpening(c);
+  const {
+    cutoffDate = null,
+    inclusiveDate = true,
+    cutoffTs = null,
+    excludeDeliveryId = null,
+    excludeSubId = null
+  } = (opts || {});
+
+  const events = [];
+
+  (db.subscriptions || []).forEach(s=>{
+    if(s.customerId !== customerId) return;
+    if(s.type === 'charge') return;
+    if(excludeSubId && s.id === excludeSubId) return;
+    const d = String(s.date || '');
+    const t = Number(s.ts) || 0;
+    if(cutoffDate){
+      if(inclusiveDate){
+        if(d > cutoffDate) return;
+        if(d === cutoffDate && cutoffTs !== null && t > cutoffTs) return;
+      } else {
+        if(d >= cutoffDate) return;
+      }
+    }
+    events.push({ key: entrySortKey(d, t, 'sub'), delta: round2(Number(s.amount)||0) });
+  });
+
+  (db.deliveries || []).forEach(x=>{
+    if(x.customerId !== customerId) return;
+    if(excludeDeliveryId && x.id === excludeDeliveryId) return;
+    const d = String(x.date || '');
+    const t = Number(x.ts) || 0;
+    if(cutoffDate){
+      if(inclusiveDate){
+        if(d > cutoffDate) return;
+        if(d === cutoffDate && cutoffTs !== null && t > cutoffTs) return;
+      } else {
+        if(d >= cutoffDate) return;
+      }
+    }
+    events.push({ key: entrySortKey(d, t, 'del'), delta: -round2(Number(x.total)||0) });
+  });
+
+  events.sort((a,b)=> compareSortKeys(a.key, b.key));
+  let bal = opening;
+  for(const ev of events){
+    bal = round2(bal + ev.delta);
+  }
+  return bal;
+}
+
+function balanceBeforeDelivery(customerId, dateStr, excludeId){
+  const existing = excludeId ? db.deliveries.find(x=>x.id===excludeId) : null;
+  if(existing && existing.customerId === customerId && existing.date === dateStr){
+    return computeBalanceForward(customerId, {
+      cutoffDate: dateStr,
+      inclusiveDate: true,
+      cutoffTs: (Number(existing.ts)||0) - 1,
+      excludeDeliveryId: excludeId
+    });
+  }
+  return computeBalanceForward(customerId, {
+    cutoffDate: dateStr,
+    inclusiveDate: false,
+    excludeDeliveryId: excludeId
+  });
+}
+
+function computeOpeningBalanceAsOf(customerId, fromDate){
+  if(!fromDate){
+    const c = db.customers.find(x=>x.id===customerId);
+    return c ? ensureCustomerOpening(c) : 0;
+  }
+  return computeBalanceForward(customerId, {
+    cutoffDate: fromDate,
+    inclusiveDate: false
+  });
+}
 
 /* ---------------------------------------------------------------
    TAB NAVIGATION
@@ -840,7 +941,9 @@ function saveProduct(){
       renderDelProdGrid();
       updateDeliveryTotals();
     } else if(pendingProductContext==='stmt'){
-      stmtCart[newId] = 1;
+      const pObj = db.products.find(x=>x.id===newId);
+      const days = stmtDaysCount() || 1;
+      stmtCart[newId] = { perDay: 1, totalQty: 1 * days, manualOverride: true, name: pObj.name, price: pObj.price };
       document.getElementById('stmtProdSearch').value = '';
       renderStmtProdGrid();
       updateStmtTotals();
@@ -883,7 +986,7 @@ function openCustomerForm(id){
     document.getElementById('custName').value = c.name;
     document.getElementById('custPhone').value = c.phone;
     document.getElementById('custAddress').value = c.address||'';
-    document.getElementById('custOpenBal').value = c.balance;
+    document.getElementById('custOpenBal').value = ensureCustomerOpening(c);
     document.getElementById('custOpenBal').disabled = true;
     document.getElementById('custDeleteBtn').style.display='block';
   } else {
@@ -907,8 +1010,8 @@ function saveCustomer(){
     const c = db.customers.find(x=>x.id===id);
     Object.assign(c, {name, phone, address, updatedAt: Date.now()});
   } else {
-    const balance = parseFloat(document.getElementById('custOpenBal').value)||0;
-    db.customers.push({id: uid(), name, phone, address, balance, opening: balance, updatedAt: Date.now()});
+    const opening = round2(parseFloat(document.getElementById('custOpenBal').value)||0);
+    db.customers.push({id: uid(), name, phone, address, balance: opening, opening, updatedAt: Date.now()});
   }
   saveDB();
   closeOverlay('customerOverlay');
@@ -934,7 +1037,7 @@ function renderCustomers(filter){
   const el = document.getElementById('customerList');
   if(!list.length){ el.innerHTML = `<div class="empty-state"><div class="ic">\uD83D\uDC64</div><div class="msg">No customers yet. Tap + to add one.</div></div>`; return; }
   el.innerHTML = list.map(c=>{
-    const bal = c.balance||0;
+    const bal = round2(c.balance||0);
     const cls = bal>0?'balance-good':(bal<0?'balance-bad':'balance-zero');
     return `<div class="list-row" onclick="openCustomerForm('${c.id}')">
       <div class="avatar">${(c.name||'?').charAt(0).toUpperCase()}</div>
@@ -1104,35 +1207,23 @@ function delCartTotal(){
     return sum + (p ? p.price*qty : 0);
   }, 0);
 }
-function balanceBeforeDelivery(customerId, dateStr, excludeId){
-  const c = db.customers.find(x=>x.id===customerId);
-  if(!c) return 0;
-  let bal = c.balance||0;
-  if(excludeId){
-    const own = db.deliveries.find(x=>x.id===excludeId);
-    if(own && own.customerId===customerId) bal += own.total;
-  }
-  db.deliveries.forEach(d=>{ if(d.customerId===customerId && d.id!==excludeId && d.date>dateStr) bal += d.total; });
-  db.subscriptions.forEach(s=>{ if(s.customerId===customerId && s.type!=='charge' && s.date>dateStr) bal -= s.amount; });
-  return bal;
-}
 function updateDeliveryTotals(){
   const mode = delMode();
-  const total = delCartTotal();
+  const total = round2(delCartTotal());
   document.getElementById('delTotal').textContent = money(total);
   const custId = document.getElementById('delCustomer').value;
   const banner = document.getElementById('delBalBanner');
   const ready = custId && mode!=='delete' && !(mode==='edit' && !editingDeliveryId);
   if(ready){
     const before = balanceBeforeDelivery(custId, getDelDate(), editingDeliveryId);
-    const after = before - total;
+    const after = round2(before - total);
     banner.style.display = 'flex';
     document.getElementById('delBalBefore').textContent = money(before);
     document.getElementById('delBalAfter').textContent = money(after);
     document.getElementById('delTotalBal').textContent = money(after);
   } else {
     banner.style.display = 'none';
-    document.getElementById('delTotalBal').textContent = money(0-total);
+    document.getElementById('delTotalBal').textContent = money(round2(0 - total));
   }
 }
 function renderDeleteSummary(){
@@ -1145,14 +1236,16 @@ function renderDeleteSummary(){
     return;
   }
   const c = db.customers.find(x=>x.id===e.customerId);
+  const curBal = c ? round2(c.balance||0) : 0;
+  const afterDelBal = round2(curBal + (Number(e.total)||0));
   const lines = e.items.map(it=>`<div class="ledger-doc-row"><div><div class="ld-main">${escapeHtml(it.name)}</div><div class="ld-sub">${it.qty} \u00D7 ${money(it.price)}</div></div><div class="ld-amt">${money(it.qty*it.price)}</div></div>`).join('');
   box.innerHTML = `<div class="ledger-doc" style="margin-bottom:12px">
     <div class="ledger-doc-head"><div class="ld-name">${escapeHtml(e.customerName)}</div><div class="ld-period">${e.date}${e.time?(' \u00B7 '+e.time):''}</div></div>
     ${lines}
     <div class="ledger-doc-foot">
       <div class="day-summary-row"><span class="k">Delivery total</span><span class="v">${money(e.total)}</span></div>
-      ${c?`<div class="day-summary-row"><span class="k">Balance now</span><span class="v">${money(c.balance||0)}</span></div>
-      <div class="day-summary-row ld-final"><span class="k">Balance after delete</span><span class="v">${money((c.balance||0)+e.total)}</span></div>`:''}
+      ${c?`<div class="day-summary-row"><span class="k">Balance now</span><span class="v">${money(curBal)}</span></div>
+      <div class="day-summary-row ld-final"><span class="k">Balance after delete</span><span class="v">${money(afterDelBal)}</span></div>`:''}
     </div>
   </div>`;
 }
@@ -1172,24 +1265,36 @@ function submitDelivery(){
   const sendMode = document.getElementById('delSend').value;
   const c = db.customers.find(x=>x.id===custId);
   if(!c){ toast('Customer not found'); return; }
-  const total = items.reduce((s,it)=>s+it.price*it.qty,0);
+  ensureCustomerOpening(c);
+  const total = round2(items.reduce((s,it)=>s + (Number(it.price)||0)*(Number(it.qty)||0), 0));
   let entry, edited = false;
 
   if(mode==='edit'){
     const old = db.deliveries.find(x=>x.id===editingDeliveryId);
     if(!old){ toast('That delivery no longer exists'); return; }
-    const balBefore = balanceBeforeDelivery(custId, date, old.id);
-    const balAfter = balBefore - total;
-    c.balance = round2((c.balance||0) + old.total - total);
+    const ts = Number(old.ts) || Date.now();
+    const balBefore = computeBalanceForward(custId, {
+      cutoffDate: date,
+      inclusiveDate: true,
+      cutoffTs: ts - 1,
+      excludeDeliveryId: old.id
+    });
+    const balAfter = round2(balBefore - total);
+    Object.assign(old, { date, time, customerId: custId, customerName: c.name, items, total, balBefore, balAfter, ts });
+    c.balance = computeBalanceForward(custId);
     c.updatedAt = Date.now();
-    Object.assign(old, { date, time, customerId: custId, customerName: c.name, items, total, balBefore, balAfter, ts: Date.now() });
     entry = old; edited = true;
   } else {
-    const balBefore = balanceBeforeDelivery(custId, date, null);
-    const balAfter = balBefore - total;
-    entry = { id: uid(), date, time, customerId: custId, customerName: c.name, items, total, balBefore, balAfter, ts: Date.now() };
+    const ts = Date.now();
+    const balBefore = computeBalanceForward(custId, {
+      cutoffDate: date,
+      inclusiveDate: true,
+      cutoffTs: ts - 1
+    });
+    const balAfter = round2(balBefore - total);
+    entry = { id: uid(), date, time, customerId: custId, customerName: c.name, items, total, balBefore, balAfter, ts };
     db.deliveries.unshift(entry);
-    c.balance = round2((c.balance||0) - total);
+    c.balance = computeBalanceForward(custId);
     c.updatedAt = Date.now();
   }
   saveDB();
@@ -1216,9 +1321,13 @@ function deleteSelectedDelivery(){
   const c = db.customers.find(x=>x.id===entry.customerId);
   const who = c ? c.name : entry.customerName;
   if(!confirm('Delete the ' + entry.date + ' delivery of ' + money(entry.total) + ' for ' + who + '? The amount goes back to their balance.')) return;
-  if(c){ c.balance = round2((c.balance||0) + entry.total); c.updatedAt = Date.now(); }
   db.deliveries = db.deliveries.filter(x=>x.id!==entry.id);
   markDeleted(entry.id);
+  if(c){
+    ensureCustomerOpening(c);
+    c.balance = computeBalanceForward(c.id);
+    c.updatedAt = Date.now();
+  }
   saveDB();
   resetDelCart();
   document.getElementById('delEntry').value = '';
@@ -1226,8 +1335,9 @@ function deleteSelectedDelivery(){
   renderCustomers();
   toast('Delivery deleted');
 }
+
 /* ---------------------------------------------------------------
-   SUBSCRIPTION (ADD / EDIT / DELETE / VIEW)
+   SUBSCRIPTION (ADD / CHARGE / EDIT / DELETE / VIEW)
 --------------------------------------------------------------- */
 function renderSubscriptionTab(){
   document.getElementById('subDate').value = document.getElementById('subDate').value || todayStr();
@@ -1248,24 +1358,22 @@ function onSubModeChange(){
   const ledgerTitle = document.getElementById('viewLedgerTitle');
   const ledgerCard = document.getElementById('viewLedgerCard');
   const btn = document.getElementById('subActionBtn');
-  // Keep the action button available in Delete mode; hide it only in View mode.
   btn.style.display = mode === 'view' ? 'none' : 'block';
-  
+
   cancelSubscriptionEdit();
   document.getElementById('subEntry').value = '';
-  
- if(mode==='add' || mode==='charge'){
-  entryWrap.style.display = 'none';
-  formWrap.style.display = 'block';
-  ledgerTitle.style.display = 'none';
-  ledgerCard.style.display = 'none';
-  btn.textContent = (mode==='charge') ? '\uD83D\uDCBE Save Charge' : '\uD83D\uDCBE Save Top-up';
-  btn.className = 'btn btn-primary btn-block';
-  document.getElementById('subDate').value = todayStr();
-  document.getElementById('subAmount').value = '';
-  document.getElementById('subDetails').value = '';
-} 
-  else if(mode==='edit'){
+
+  if(mode==='add' || mode==='charge'){
+    entryWrap.style.display = 'none';
+    formWrap.style.display = 'block';
+    ledgerTitle.style.display = 'none';
+    ledgerCard.style.display = 'none';
+    btn.textContent = (mode==='charge') ? '\uD83D\uDCBE Save Charge' : '\uD83D\uDCBE Save Top-up';
+    btn.className = 'btn btn-primary btn-block';
+    document.getElementById('subDate').value = todayStr();
+    document.getElementById('subAmount').value = '';
+    document.getElementById('subDetails').value = '';
+  } else if(mode==='edit'){
     entryWrap.style.display = 'block';
     formWrap.style.display = 'block';
     ledgerTitle.style.display = 'none';
@@ -1274,8 +1382,7 @@ function onSubModeChange(){
     btn.className = 'btn btn-primary btn-block';
     document.getElementById('subEntryLabel').textContent = 'Top-up to edit';
     refreshSubEntryOptions();
-  } 
-  else if(mode==='delete'){
+  } else if(mode==='delete'){
     entryWrap.style.display = 'block';
     formWrap.style.display = 'none';
     ledgerTitle.style.display = 'none';
@@ -1284,13 +1391,12 @@ function onSubModeChange(){
     btn.className = 'btn btn-danger btn-block';
     document.getElementById('subEntryLabel').textContent = 'Subscription entry to delete';
     refreshSubEntryOptions();
-  } 
-  else if(mode==='view'){
+  } else if(mode==='view'){
     entryWrap.style.display = 'none';
     formWrap.style.display = 'none';
     ledgerTitle.style.display = 'block';
     ledgerCard.style.display = 'block';
-    document.getElementById('viewLedgerBody').innerHTML = '<div class="empty-state"><div class="ic">\uD83D\uDCCB</div><div class="msg">Select a customer to view their ledger.</div></div>';
+    viewCustomerLedger();
   }
   updateSubPreview();
 }
@@ -1308,32 +1414,32 @@ function onSubCustomerChange(){
   }
   updateSubPreview();
 }
-  
+
 function refreshSubEntryOptions(){
   const sel = document.getElementById('subEntry');
   const custId = document.getElementById('subCustomer').value;
   const prev = sel.value;
-  
+
   if(!custId){
     sel.innerHTML = '<option value="">-- Select the customer first --</option>';
     return;
   }
-  
+
   const list = db.subscriptions.filter(s=>s.customerId===custId).slice().sort((a,b)=>{
     const ka = a.date, kb = b.date;
     return kb.localeCompare(ka) || (b.ts||0) - (a.ts||0);
   });
-  
+
   if(!list.length){
     sel.innerHTML = '<option value="">-- No top-ups found --</option>';
     return;
   }
-  
+
   sel.innerHTML = '<option value="">-- Select (' + list.length + ') --</option>' + list.map(s=>{
     const isCharge = s.type==='charge';
     return `<option value="${s.id}">${s.date} \u00B7 ${isCharge?'Charge':'Top-up'} \u00B7 ${money(s.amount)}${s.details?(' \u00B7 '+escapeHtml(s.details)):''}</option>`;
   }).join('');
-  
+
   if(prev && list.some(s=>s.id===prev)) sel.value = prev;
 }
 
@@ -1349,7 +1455,7 @@ function onSubEntryChange(){
   }
   const s = db.subscriptions.find(x=>x.id===id);
   if(!s) return;
-  
+
   editingSubscriptionId = id;
   document.getElementById('subCustomer').value = s.customerId;
   document.getElementById('subDate').value = s.date;
@@ -1357,21 +1463,30 @@ function onSubEntryChange(){
   document.getElementById('subDetails').value = s.details || '';
   updateSubPreview();
 }
+
 function updateSubPreview(){
   const custId = document.getElementById('subCustomer').value;
   const amount = parseFloat(document.getElementById('subAmount').value)||0;
   const banner = document.getElementById('subBalBanner');
   const mode = document.getElementById('subMode').value;
-  
+
   if(custId && mode !== 'view' && mode !== 'delete'){
     const c = db.customers.find(x=>x.id===custId);
-    const cur = c? (c.balance||0):0;
- banner.style.display='flex';
-document.getElementById('subBalCurrent').textContent = money(cur);
-const selectedEntry = editingSubscriptionId ? db.subscriptions.find(x=>x.id===editingSubscriptionId) : null;
-const isCharge = (mode === 'charge') || (mode === 'edit' && selectedEntry && selectedEntry.type==='charge');
-const preview = isCharge ? cur : (mode==='edit' && selectedEntry ? cur - (Number(selectedEntry.amount)||0) + amount : cur + amount);
-document.getElementById('subBalAfter').textContent = money(preview);
+    const cur = c ? round2(c.balance||0) : 0;
+    banner.style.display='flex';
+    document.getElementById('subBalCurrent').textContent = money(cur);
+    const selectedEntry = editingSubscriptionId ? db.subscriptions.find(x=>x.id===editingSubscriptionId) : null;
+    const isCharge = (mode === 'charge') || (mode === 'edit' && selectedEntry && selectedEntry.type==='charge');
+    let preview = cur;
+    if(!isCharge){
+      if(mode === 'edit' && selectedEntry){
+        const sameCustomer = selectedEntry.customerId === custId;
+        preview = sameCustomer ? round2(cur - (Number(selectedEntry.amount)||0) + amount) : round2(cur + amount);
+      } else {
+        preview = round2(cur + amount);
+      }
+    }
+    document.getElementById('subBalAfter').textContent = money(preview);
   } else {
     banner.style.display='none';
   }
@@ -1380,31 +1495,40 @@ document.getElementById('subBalAfter').textContent = money(preview);
 function submitSubscription(){
   const mode = document.getElementById('subMode').value;
   if(mode==='delete'){ deleteSelectedSubscription(); return; }
-  
+
   const custId = document.getElementById('subCustomer').value;
   if(!custId){ toast('Select a customer'); return; }
   const amount = parseFloat(document.getElementById('subAmount').value)||0;
   if(!amount){ toast('Enter an amount'); return; }
   const details = document.getElementById('subDetails').value.trim();
   const date = document.getElementById('subDate').value || todayStr();
-if(mode==='edit' && !editingSubscriptionId){ toast('Select the top-up to edit'); return; }
+  if(mode==='edit' && !editingSubscriptionId){ toast('Select the top-up to edit'); return; }
+
+  const c = db.customers.find(x=>x.id===custId);
+  if(!c){ toast('Customer not found'); return; }
+  ensureCustomerOpening(c);
 
   if(mode==='edit' && editingSubscriptionId){
     const old = db.subscriptions.find(x=>x.id===editingSubscriptionId);
     if(old){
-      if(old.type!=='charge'){
-        const oldCust = db.customers.find(x=>x.id===old.customerId);
-        if(oldCust){ oldCust.balance = round2((oldCust.balance||0) - old.amount); oldCust.updatedAt = Date.now(); }
-      }
-      const c = db.customers.find(x=>x.id===custId);
-      if(!c){ toast('Customer not found'); return; }
-      const before = c.balance||0;
+      const prevCustId = old.customerId;
+      const before = round2(c.balance||0);
       const isCharge = old.type === 'charge';
-      const after = isCharge ? round2(before) : round2(before + amount);
-      Object.assign(old, { date, customerId: custId, customerName: c.name, amount, details, balBefore: before, balAfter: after, ts: Date.now() });
+      Object.assign(old, { date, customerId: custId, customerName: c.name, amount, details, balBefore: before, ts: Date.now() });
       if(!isCharge){
-        c.balance = after;
+        c.balance = computeBalanceForward(custId);
         c.updatedAt = Date.now();
+        if(prevCustId && prevCustId !== custId){
+          const prevCust = db.customers.find(x=>x.id===prevCustId);
+          if(prevCust){
+            ensureCustomerOpening(prevCust);
+            prevCust.balance = computeBalanceForward(prevCustId);
+            prevCust.updatedAt = Date.now();
+          }
+        }
+        old.balAfter = round2(c.balance||0);
+      } else {
+        old.balAfter = before;
       }
       cancelSubscriptionEdit();
       saveDB();
@@ -1415,16 +1539,16 @@ if(mode==='edit' && !editingSubscriptionId){ toast('Select the top-up to edit');
     }
   }
 
-  const c = db.customers.find(x=>x.id===custId);
-const before = c.balance||0;
-const isCharge = (mode === 'charge');
-const after = isCharge ? round2(before) : round2(before + amount);
-if(!isCharge){
-  c.balance = after;
-  c.updatedAt = Date.now();
-}
-const entry = { id: uid(), date, customerId: custId, customerName: c.name, amount, details, type: isCharge ? 'charge' : 'topup', balBefore: before, balAfter: after, ts: Date.now() };
+  const before = round2(c.balance||0);
+  const isCharge = (mode === 'charge');
+  const after = isCharge ? before : round2(before + amount);
+  const entry = { id: uid(), date, customerId: custId, customerName: c.name, amount, details, type: isCharge ? 'charge' : 'topup', balBefore: before, balAfter: after, ts: Date.now() };
   db.subscriptions.unshift(entry);
+  if(!isCharge){
+    c.balance = computeBalanceForward(custId);
+    c.updatedAt = Date.now();
+    entry.balAfter = round2(c.balance||0);
+  }
   saveDB();
   document.getElementById('subAmount').value='';
   document.getElementById('subDetails').value='';
@@ -1441,19 +1565,25 @@ function deleteSelectedSubscription(){
     ? 'Delete this monthly charge entry? Customer balance will not change.'
     : 'Delete this top-up of ' + money(entry.amount) + ' on ' + entry.date + '? The credited amount will be removed from the balance.';
   if(!confirm(deleteMessage)) return;
-  
-  if(entry.type!=='charge'){
-    const c = db.customers.find(x=>x.id===entry.customerId);
-    if(c){ c.balance = round2((c.balance||0) - entry.amount); c.updatedAt = Date.now(); }
-  }
+
+  const custId = entry.customerId;
+  const isCharge = entry.type === 'charge';
   db.subscriptions = db.subscriptions.filter(x=>x.id!==entry.id);
   markDeleted(entry.id);
+  if(!isCharge){
+    const c = db.customers.find(x=>x.id===custId);
+    if(c){
+      ensureCustomerOpening(c);
+      c.balance = computeBalanceForward(c.id);
+      c.updatedAt = Date.now();
+    }
+  }
   saveDB();
   editingSubscriptionId = null;
   document.getElementById('subEntry').value = '';
   renderSubscriptionTab();
   renderCustomers();
-  toast(entry.type==='charge' ? 'Charge entry deleted' : 'Top-up deleted');
+  toast(isCharge ? 'Charge entry deleted' : 'Top-up deleted');
 }
 
 function cancelSubscriptionEdit(){
@@ -1463,6 +1593,7 @@ function cancelSubscriptionEdit(){
   document.getElementById('subDate').value = todayStr();
   updateSubPreview();
 }
+
 function viewCustomerLedger(){
   const custId = document.getElementById('subCustomer').value;
   const body = document.getElementById('viewLedgerBody');
@@ -1475,7 +1606,7 @@ function viewCustomerLedger(){
   const filter = { from: '2000-01-01', to: todayStr(), label: 'Full History' };
   const L = computeCustomerLedger(custId, filter, '');
   if(!L){ body.innerHTML = '<div class="empty-state"><div class="msg">Customer not found.</div></div>'; return; }
-  
+
   const rowsHtml = L.rows.map(r=>{
     if(r.type==='topup'){
       return `<div class="ledger-doc-row" style="background:#F1FAF4;">
@@ -1485,10 +1616,11 @@ function viewCustomerLedger(){
     }
     return `<div class="ledger-doc-row"><div><div class="ld-main">${escapeHtml(r.name)}</div><div class="ld-sub">${r.date} \u00B7 ${r.qty} \u00D7 ${money(r.rate)}</div></div><div class="ld-amt">${money(r.amount)}</div></div>`;
   }).join('');
-  
+
   body.innerHTML = `
     <div class="ledger-doc" style="margin-bottom:12px">
       <div class="ledger-doc-head"><div class="ld-name">${escapeHtml(c.name)}</div><div class="ld-period">${money(c.balance||0)} balance</div></div>
+      <div class="day-summary-row"><span class="k">Opening Balance</span><span class="v">${money(L.ob)}</span></div>
       <div class="day-summary-row"><span class="k">Total Top-ups</span><span class="v" style="color:var(--good)">+${money(L.topupTotal)}</span></div>
       <div class="day-summary-row"><span class="k">Total Deliveries</span><span class="v">${money(L.productTotal)}</span></div>
     </div>
@@ -1529,7 +1661,6 @@ function openSMS(message, phone){
   const url = `sms:${clean}?body=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
 }
-let stmtCart = {}; 
 
 function stmtDaysCount(){
   const from = document.getElementById('stmtFrom').value;
@@ -1540,33 +1671,38 @@ function stmtDaysCount(){
   const diff = Math.round((d2-d1)/86400000) + 1;
   return diff > 0 ? diff : 0;
 }
+
 function computeAutoProductPerDay(customerId, fromDate, toDate){
   const qtyMap = {};
   const metaMap = {};
-  db.deliveries.filter(d=>d.customerId===customerId && d.date>=fromDate && d.date<=toDate)
+  db.deliveries
+    .filter(d=>d.customerId===customerId && d.date>=fromDate && d.date<=toDate)
     .forEach(d=>d.items.forEach(it=>{
-      qtyMap[it.productId] = (qtyMap[it.productId]||0) + it.qty;
-      if(!metaMap[it.productId]) metaMap[it.productId] = { name: it.name, price: it.price };
+      qtyMap[it.productId] = round2((qtyMap[it.productId]||0) + (Number(it.qty)||0));
+      if(!metaMap[it.productId]) metaMap[it.productId] = { name: it.name, price: Number(it.price)||0 };
     }));
   const days = stmtDaysCount() || 1;
   const perDayMap = {};
   Object.entries(qtyMap).forEach(([pid, totalQty])=>{
     const meta = metaMap[pid] || {};
     perDayMap[pid] = {
-      perDay: totalQty / days,           
-      totalQty: totalQty,                 
+      perDay: totalQty / days,
+      totalQty: totalQty,
+      manualOverride: false,
       name: meta.name || '',
       price: meta.price || 0
     };
   });
   return perDayMap;
 }
+
 function onStmtCustomerChange(){
   const custId = document.getElementById('stmtCustomer').value;
   stmtCart = {};
   if(!custId){ renderStmtProdGrid(); updateStmtTotals(); return; }
   onStmtRangeChange();
 }
+
 function onStmtRangeChange(){
   const custId = document.getElementById('stmtCustomer').value;
   const from = document.getElementById('stmtFrom').value;
@@ -1577,6 +1713,7 @@ function onStmtRangeChange(){
   renderStmtProdGrid();
   updateStmtTotals();
 }
+
 function renderStmtProdGrid(){
   const grid = document.getElementById('stmtProdGrid');
   const q = (document.getElementById('stmtProdSearch').value||'').trim().toLowerCase();
@@ -1587,28 +1724,31 @@ function renderStmtProdGrid(){
   db.products.forEach(p=>{
     if(q && !p.name.toLowerCase().includes(q) && !(stmtCart[p.id])) return;
     const cart = stmtCart[p.id];
+    const totalQty = cart ? (cart.manualOverride ? round2(cart.perDay * days) : cart.totalQty) : 0;
+    const perDay = cart ? cart.perDay : 0;
     rows.push({
       id: p.id, name: p.name, icon: p.icon, photo: p.photo,
       price: cart ? cart.price : p.price,
-      perDay: cart ? cart.perDay : 0,
-      totalQty: cart ? cart.totalQty : 0,
+      perDay,
+      totalQty,
       deleted: false
     });
   });
   Object.entries(stmtCart).forEach(([pid, cart])=>{
-    if(db.products.some(p=>p.id===pid)) return; 
+    if(db.products.some(p=>p.id===pid)) return;
+    const totalQty = cart.manualOverride ? round2(cart.perDay * days) : cart.totalQty;
     rows.push({
       id: pid, name: cart.name || '(deleted product)', icon: '\uD83E\uDD5B', photo: '',
-      price: cart.price, perDay: cart.perDay, totalQty: cart.totalQty, deleted: true
+      price: cart.price, perDay: cart.perDay, totalQty, deleted: true
     });
   });
 
   grid.innerHTML = rows.map(r=>{
-    const totalQty = r.totalQty;
-    const amount = totalQty * r.price;
+    const totalQty = round2(r.totalQty);
+    const amount = round2(totalQty * r.price);
     const perDayDisplay = days ? round2(r.perDay) : 0;
     const nameSuffix = r.deleted ? ' <span style="font-size:10px;color:var(--bad)">(deleted)</span>' : '';
-    return `<div class="prod-tile ${r.perDay>0?'selected':''}">
+    return `<div class="prod-tile ${totalQty>0?'selected':''}">
       <div class="img-wrap">${r.photo?`<img src="${r.photo}">`:r.icon}</div>
       <div class="pname">${escapeHtml(r.name)}${nameSuffix}</div>
       <div class="pprice">${money(r.price)}/pc</div>
@@ -1624,26 +1764,30 @@ function renderStmtProdGrid(){
     grid.insertAdjacentHTML('afterbegin', `<div style="grid-column:1/-1; font-size:12px; color:#C24B3D; padding:6px 2px;">Pick From/To dates above to calculate totals.</div>`);
   }
 }
+
 function changeStmtQty(id, delta){
-  const days = stmtDaysCount();
   const cur = stmtCart[id];
-  const curPerDay = cur ? cur.perDay : 0;
-  const nextPerDay = Math.max(0, curPerDay + delta);
+  const curPerDay = cur ? Number(cur.perDay)||0 : 0;
+  const nextPerDay = Math.max(0, round2(curPerDay + delta));
   setStmtPerDay(id, nextPerDay);
 }
+
 function setStmtQty(id, value){
   const nextPerDay = Math.max(0, parseFloat(value)||0);
   setStmtPerDay(id, nextPerDay);
 }
+
 function setStmtPerDay(id, perDay){
   const days = stmtDaysCount();
   const existing = stmtCart[id];
-  if(perDay <= 0){ delete stmtCart[id]; }
-  else {
+  if(perDay <= 0){
+    delete stmtCart[id];
+  } else {
     const p = db.products.find(x=>x.id===id);
     stmtCart[id] = {
       perDay: perDay,
-      totalQty: perDay * days,         
+      totalQty: round2(perDay * days),
+      manualOverride: true,
       name: existing ? existing.name : (p ? p.name : ''),
       price: existing ? existing.price : (p ? p.price : 0)
     };
@@ -1651,19 +1795,21 @@ function setStmtPerDay(id, perDay){
   renderStmtProdGrid();
   updateStmtTotals();
 }
+
 function getStmtItems(){
   const days = stmtDaysCount();
   return Object.entries(stmtCart).map(([pid, cart])=>{
-    const qty = cart.totalQty;
+    const qty = cart.manualOverride ? round2((Number(cart.perDay)||0) * days) : round2(Number(cart.totalQty)||0);
     return {
       name: cart.name,
-      perDay: cart.perDay,
+      perDay: Number(cart.perDay)||0,
       days,
       qty,
-      amount: round2(qty * cart.price)
+      amount: round2(qty * (Number(cart.price)||0))
     };
   });
 }
+
 function getStmtTopupTotal(){
   const custId = document.getElementById('stmtCustomer').value;
   const from = document.getElementById('stmtFrom').value;
@@ -1673,6 +1819,7 @@ function getStmtTopupTotal(){
     .filter(s=>s.customerId===custId && s.type!=='charge' && s.date>=from && s.date<=to)
     .reduce((sum,s)=>sum+(Number(s.amount)||0),0));
 }
+
 function updateStmtTotals(){
   const ob = parseFloat(document.getElementById('stmtOB').value)||0;
   const deliveryCharge = parseFloat(document.getElementById('stmtDeliveryCharge').value)||0;
@@ -1685,6 +1832,7 @@ function updateStmtTotals(){
   document.getElementById('stmtTotal').textContent = money(total);
   autoFillStmtMessage();
 }
+
 function autoFillStmtMessage(){
   const custId = document.getElementById('stmtCustomer').value;
   if(!custId) return;
@@ -1700,6 +1848,7 @@ function autoFillStmtMessage(){
   const total = round2(ob + topupTotal - productsTotal - deliveryCharge);
   document.getElementById('stmtMessage').value = buildStatementMessage(c, from, to, ob, items, topupTotal, deliveryCharge, total);
 }
+
 function buildStatementMessage(c, from, to, ob, items, topupTotal, deliveryCharge, total){
   const periodLine = (from && to) ? `\u0B95\u0BBE\u0BB2\u0BAE\u0BCD/Period: ${from} - ${to}\n` : '';
   const itemLines = items.length
@@ -1714,11 +1863,12 @@ function buildStatementMessage(c, from, to, ob, items, topupTotal, deliveryCharg
     `\u0BAE\u0BC1\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF \u0B87\u0BB0\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1/Opening Balance: ${money(ob)}\n`+
     itemLines+
     (topupTotal ? `\u0B9F\u0BBE\u0BAA\u0BCD\u0B85\u0BAA\u0BCD/Top-ups received: +${money(topupTotal)}\n` : '')+
-    (deliveryCharge ? `\u0B9F\u0BC6\u0BB2\u0BBF\u0BB5\u0BB0\u0BBF \u0B95\u0B9F\u0BCD\u0B9F\u0BA3\u0BAE\u0BBD/Delivery Charge: ${money(deliveryCharge)}\n` : '')+
+    (deliveryCharge ? `\u0B9F\u0BC6\u0BB2\u0BBF\u0BB5\u0BB0\u0BBF \u0B95\u0B9F\u0BCD\u0B9F\u0BA3\u0BAE\u0BCD/Delivery Charge: ${money(deliveryCharge)}\n` : '')+
     `\n${dueOrCredit}\n\n`+
     `\u0BA4\u0BAF\u0BB5\u0BC1\u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BB5\u0BBF\u0BB0\u0BC8\u0BB5\u0BBF\u0BB2\u0BCD \u0BA8\u0BBF\u0BB2\u0BC1\u0BB5\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B95\u0BC8\u0BAF\u0BC8 \u0B9A\u0BC6\u0BB2\u0BC1\u0BA4\u0BCD\u0BA4\u0BB5\u0BC1\u0BAE\u0BCD.\nKindly settle at your convenience.\n\n`+
     `\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF!\nAavin Fresh Milk Stall - 1958`;
 }
+
 function sendStatement(channel){
   const custId = document.getElementById('stmtCustomer').value;
   if(!custId){ toast('Select a customer'); return; }
@@ -1732,9 +1882,8 @@ function sendStatement(channel){
   const ob = parseFloat(document.getElementById('stmtOB').value)||0;
   const deliveryCharge = parseFloat(document.getElementById('stmtDeliveryCharge').value)||0;
   const items = getStmtItems();
-  const productsTotal = round2(items.reduce((s,it)=>s+it.amount,0));
   const topupTotal = getStmtTopupTotal();
-  const total = round2(ob + topupTotal - productsTotal - deliveryCharge);
+  const total = round2(ob + topupTotal - round2(items.reduce((s,it)=>s+it.amount,0)) - deliveryCharge);
 
   const record = {
     id: uid(), ts: Date.now(), date: todayStr(),
@@ -1749,6 +1898,7 @@ function sendStatement(channel){
   if(channel==='whatsapp') openWhatsApp(msg, c.phone);
   else openSMS(msg, c.phone);
 }
+
 function resendReminder(id, channel){
   const r = (db.reminders||[]).find(x=>x.id===id);
   if(!r) return;
@@ -1757,6 +1907,7 @@ function resendReminder(id, channel){
   if(channel==='whatsapp') openWhatsApp(r.message, c.phone);
   else openSMS(r.message, c.phone);
 }
+
 function renderReminderHistory(){
   const list = db.reminders || [];
   document.getElementById('reminderCount').textContent = list.length;
@@ -1778,6 +1929,7 @@ function renderReminderHistory(){
       </div>
     </div>`).join('');
 }
+
 function shareDaySummary(){
   const today = todayStr();
   const dToday = db.deliveries.filter(d=>d.date===today);
@@ -1789,7 +1941,7 @@ function shareDaySummary(){
     `\u0B9F\u0BC6\u0BB2\u0BBF\u0BB5\u0BB0\u0BBF \u0B8E\u0BA3\u0BCD\u0BA3\u0BBF\u0B95\u0BCD\u0B95\u0BC8/Deliveries: ${dToday.length}\n`+
     `\u0BAE\u0BCA\u0BA4\u0BCD\u0BA4 \u0BB5\u0BBF\u0BB1\u0BCD\u0BAA\u0BA9\u0BC8/Total sales: ${money(totalSales)}\n`+
     `\u0B9A\u0BA8\u0BCD\u0BA4\u0BBE \u0B9A\u0BC7\u0BB0\u0BCD\u0B95\u0BCD\u0B95\u0BC8/Top-ups: ${money(totalTopup)} (${sToday.filter(x=>x.type!=='charge').length})\n`+
-    (chargeCount ? `\u0BAE\u0BBE\u0BA4 \u0B95\u0B9F\u0BCD\u0B9F\u0BA3\u0BAE\u0BBCD/Monthly charges: ${chargeCount}\n` : '')+
+    (chargeCount ? `\u0BAE\u0BBE\u0BA4 \u0B95\u0B9F\u0BCD\u0B9F\u0BA3\u0BAE\u0BCD/Monthly charges: ${chargeCount}\n` : '')+
     `\nAavin Fresh Milk Stall \uD83E\uDD5B`;
   const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
@@ -1822,6 +1974,7 @@ function renderSettingsTab(){
   if(typeof renderBillTemplateFields === 'function') renderBillTemplateFields();
   if(typeof renderBulkSendPanel === 'function') renderBulkSendPanel();
 }
+
 /* ---------------------------------------------------------------
    CUSTOMER LEDGER REPORT
 --------------------------------------------------------------- */
@@ -1854,14 +2007,6 @@ function getReportDateFilter(){
   if(!from || !to) return { error: 'Pick both From and To dates' };
   if(from > to) return { error: 'From date is after To date' };
   return { from, to, label: `${from} to ${to}` };
-}
-function computeOpeningBalanceAsOf(customerId, fromDate){
-  const c = db.customers.find(x=>x.id===customerId);
-  if(!c) return 0;
-  let bal = c.balance||0;
-  db.deliveries.filter(d=>d.customerId===customerId && d.date>=fromDate).forEach(d=>{ bal += d.total; });
-  db.subscriptions.filter(s=>s.customerId===customerId && s.type!=='charge' && s.date>=fromDate).forEach(s=>{ bal -= s.amount; });
-  return round2(bal);
 }
 function computeCustomerLedger(customerId, filter, productId){
   const c = db.customers.find(x=>x.id===customerId);
@@ -2238,6 +2383,7 @@ async function previewBillTemplate(){
     toast('Could not create the preview');
   }
 }
+
 /* ---------------------------------------------------------------
    SEND ONE IMAGE TO ALL CUSTOMERS
 --------------------------------------------------------------- */
@@ -2316,6 +2462,7 @@ async function bulkShareCurrent(){
 }
 function bulkNext(){ bulk.index++; renderBulkSendPanel(); }
 function stopBulkSend(){ bulk.index = -1; bulk.list = []; renderBulkSendPanel(); }
+
 function exportExcel(){
   if(typeof XLSX === 'undefined'){
     toast('Excel export needs internet the first time - try again once online');
@@ -2323,7 +2470,7 @@ function exportExcel(){
   }
   try{
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.customers.map(c=>({Name:c.name,Phone:c.phone,Address:c.address,Balance:c.balance}))), 'Customers');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.customers.map(c=>({Name:c.name,Phone:c.phone,Address:c.address,Opening:c.opening,Balance:c.balance}))), 'Customers');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.deliveries.map(d=>({Date:d.date,Time:d.time,Customer:d.customerName,Items:d.items.map(i=>i.name+' x'+i.qty).join(', '),Total:d.total,BalanceBefore:d.balBefore,BalanceAfter:d.balAfter}))), 'Deliveries');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.subscriptions.map(s=>({Date:s.date,Customer:s.customerName,Type:s.type||'topup',Amount:s.amount,Details:s.details,BalanceAfter:s.balAfter}))), 'Subscriptions');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.products.map(p=>({Name:p.name,Price:p.price,Unit:p.unit}))), 'Products');
@@ -2371,12 +2518,13 @@ function closeOverlay(id){
 document.querySelectorAll('.overlay').forEach(o=>{
   o.addEventListener('click', e=>{ if(e.target===o) closeOverlay(o.id); });
 });
+
 /* ---------------------------------------------------------------
-   GOOGLE DRIVE SYNC
+   GOOGLE DRIVE SYNC (Separate test file name so old file stays untouched)
 --------------------------------------------------------------- */
 const GOOGLE_CLIENT_ID = '598818197447-p4aiepu8sgear24hmhv0n6hbgsdarcac.apps.googleusercontent.com';
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
-const DRIVE_FILE_NAME = 'aavin_delivery_db.json';
+const DRIVE_FILE_NAME = 'aavin_delivery_db_v2_test.json';
 let tokenClient = null;
 let accessToken = null;
 let driveFileId = null;
@@ -2401,7 +2549,7 @@ function initGoogle(){
         startPeriodicPull();
       }
     },
-    error_callback: ()=>{ /* user can still tap Connect */ }
+    error_callback: ()=>{}
   });
   if(db.meta.driveEverConnected){
     setTimeout(()=>{
@@ -2441,7 +2589,7 @@ function setSyncStatus(connected){
   if(connected){
     dot.className='sync-dot sync-ok';
     text.textContent = lastSyncAt ? ('Synced with Google Drive \u00B7 ' + fmtClock(lastSyncAt)) : 'Synced with Google Drive';
-    if(desc) desc.textContent='Connected - syncing in background';
+    if(desc) desc.textContent='Connected - syncing test file in background';
     if(btn) btn.textContent='Connected';
     if(headerBtn){ headerBtn.classList.add('connected'); headerBtn.classList.remove('paused'); }
     if(headerLabel) headerLabel.textContent = 'Synced';
@@ -2553,176 +2701,85 @@ function refreshAllViews(){
 }
 
 /* ---------------------------------------------------------------
-   BALANCES: calculated from entries
+   BALANCES & SYNC RECONCILIATION
 --------------------------------------------------------------- */
 function reconcileCustomerBalances(d){
+  if(!d || !Array.isArray(d.customers)) return false;
   const tops = {}, dels = {};
   let changed = false;
-  (d.subscriptions||[]).forEach(s=>{ if(s.type!=='charge') tops[s.customerId] = (tops[s.customerId]||0) + s.amount; });
-  (d.deliveries||[]).forEach(x=>{ dels[x.customerId] = (dels[x.customerId]||0) + x.total; });
-  (d.customers||[]).forEach(c=>{
-    if(typeof c.opening !== 'number') return;
+  (d.subscriptions||[]).forEach(s=>{
+    if(s.type!=='charge') tops[s.customerId] = round2((tops[s.customerId]||0) + (Number(s.amount)||0));
+  });
+  (d.deliveries||[]).forEach(x=>{
+    dels[x.customerId] = round2((dels[x.customerId]||0) + (Number(x.total)||0));
+  });
+  d.customers.forEach(c=>{
+    if(typeof c.opening !== 'number' || isNaN(c.opening)){
+      c.opening = round2((Number(c.balance)||0) - (tops[c.id]||0) + (dels[c.id]||0));
+      changed = true;
+    }
     const want = round2(c.opening + (tops[c.id]||0) - (dels[c.id]||0));
-    if(Math.abs((c.balance||0) - want) > 0.004){
+    if(Math.abs((Number(c.balance)||0) - want) > 0.004){
       c.balance = want;
       changed = true;
     }
   });
   return changed;
 }
+
 function balanceStats(cid){
   let t = 0, d = 0;
-  db.subscriptions.forEach(s=>{ if(s.customerId===cid && s.type!=='charge') t += s.amount; });
-  db.deliveries.forEach(x=>{ if(x.customerId===cid) d += x.total; });
+  (db.subscriptions||[]).forEach(s=>{ if(s.customerId===cid && s.type!=='charge') t += Number(s.amount)||0; });
+  (db.deliveries||[]).forEach(x=>{ if(x.customerId===cid) d += Number(x.total)||0; });
   return { topups: round2(t), deliveries: round2(d), net: round2(t - d) };
 }
-function firstEntryOpening(cid){
-  let first = null;
-  db.deliveries.forEach(x=>{ if(x.customerId===cid && (first===null || (x.ts||0) < (first.ts||0))) first = x; });
-  db.subscriptions.forEach(s=>{ if(s.customerId===cid && s.type!=='charge' && (first===null || (s.ts||0) < (first.ts||0))) first = s; });
-  return first ? round2(first.balBefore||0) : null;
-}
+
 function balanceCheckData(){
-  return db.customers.map(c=>{
+  return (db.customers||[]).map(c=>{
     const st = balanceStats(c.id);
     const stored = round2(c.balance||0);
-    if(typeof c.opening === 'number') return { c, st, stored, state:'auto' };
-    const sug = firstEntryOpening(c.id);
-    const cand = (sug===null) ? 0 : sug;
-    const want = round2(cand + st.net);
+    const opening = ensureCustomerOpening(c);
+    const want = round2(opening + st.net);
     const diff = round2(stored - want);
-    return { c, st, stored, cand, want, diff, state: Math.abs(diff) < 0.005 ? 'match' : 'differs' };
+    return { c, st, stored, cand: opening, want, diff, state: Math.abs(diff) < 0.005 ? 'auto' : 'differs' };
   });
 }
-function balanceHint(cid, diff){
-  if(diff > 0){
-    const d = db.deliveries.find(x=>x.customerId===cid && Math.abs(x.total - diff) < 0.005);
-    if(d) return 'same as the delivery of ' + money(d.total) + ' on ' + d.date + ' (not subtracted)';
-  } else if(diff < 0){
-    const s = db.subscriptions.find(x=>x.customerId===cid && x.type!=='charge' && Math.abs(x.amount + diff) < 0.005);
-    if(s) return 'same as the top-up of ' + money(s.amount) + ' on ' + s.date + ' (not added)';
-  }
-  return '';
-}
-function runBalanceCheck(){
-  const box = document.getElementById('balanceCheckBody');
-  const rows = db.customers.map(c=>{
-    const st = balanceStats(c.id);
-    const stored = round2(c.balance||0);
-    if(typeof c.opening === 'number'){
-      const want = round2(c.opening + st.net);
-      return { c, st, stored, want, ok: Math.abs(stored-want) < 0.004 };
-    }
-    return { c, st, stored, want: null, ok: null };
-  });
 
-  const ok      = rows.filter(r=>r.ok===true);
-  const bad     = rows.filter(r=>r.ok===false).sort((a,b)=>Math.abs(b.stored-b.want)-Math.abs(a.stored-a.want));
-  const legacy  = rows.filter(r=>r.ok===null);
-
-  let html = `<div class="day-summary-row"><span class="k">Customers checked</span><span class="v">${rows.length}</span></div>
-    <div class="day-summary-row"><span class="k">\u2705 Correct</span><span class="v" style="color:var(--good)">${ok.length}</span></div>
-    <div class="day-summary-row"><span class="k">\u274C Mismatch</span><span class="v" style="color:var(--bad)">${bad.length}</span></div>
-    ${legacy.length?`<div class="day-summary-row"><span class="k">\u26AA No opening set (legacy)</span><span class="v">${legacy.length}</span></div>`:''}`;
-
-  if(bad.length){
-    html += `<button class="btn btn-primary btn-block" style="margin-top:10px" onclick="bcFixAllMismatched()">Fix all ${bad.length} mismatch(es)</button>`;
-    html += bad.map(r=>`
-      <div class="bc-row">
-        <div class="bc-name">${escapeHtml(r.c.name)}</div>
-        <div class="bc-line">Stored balance: <b>${money(r.stored)}</b></div>
-        <div class="bc-line">Top-ups ${money(r.st.topups)} - deliveries ${money(r.st.deliveries)} = ${money(r.st.net)}</div>
-        <div class="bc-line">Opening ${money(r.c.opening)} + ${money(r.st.net)} = <b>${money(r.want)}</b></div>
-        <div class="bc-hint">Diff ${money(r.stored - r.want)}</div>
-        <div class="bc-btns">
-          <button class="btn btn-primary btn-sm" onclick="bcFixOne('${r.c.id}')">Fix</button>
-        </div>
-      </div>`).join('');
-  } else if(!legacy.length){
-    html += `<div class="desc" style="font-size:12px; color:var(--good); margin-top:10px">All balances match opening + top-ups - deliveries.</div>`;
-  }
-  if(legacy.length){
-    html += `<div class="desc" style="font-size:11.5px; color:#7C8B8E; margin-top:10px">
-      ${legacy.length} customer(s) don't have an <code>opening</code> value yet. Open the Balance Check dialog from their card to seed them.
-    </div>`;
-  }
-  box.innerHTML = html;
-}
-function bcFixOne(id){
-  const r = balanceCheckData().find(x=>x.c.id===id);
-  if(!r) return;
-  const opening = (typeof r.c.opening === 'number') ? r.c.opening : (r.cand||0);
-  const want = round2(opening + r.st.net);
-  if(!confirm(`${r.c.name}\n\nCurrent balance: ${money(r.c.balance||0)}\nCorrect balance: ${money(want)}\n\nFix the balance?`)) return;
-  r.c.balance = want;
-  if(typeof r.c.opening !== 'number') r.c.opening = opening;
-  r.c.updatedAt = Date.now();
-  saveDB();
-  renderBalanceCheck();
-  renderCustomers();
-  toast(`${r.c.name} fixed \u2192 ${money(want)}`);
-}
-function bcFixAllMismatched(){
-  const rows = balanceCheckData().filter(r=>{
-    if(typeof r.c.opening !== 'number') return false;
-    const want = round2(r.c.opening + r.st.net);
-    return Math.abs((r.c.balance||0) - want) > 0.004;
-  });
-  if(!rows.length){ toast('No mismatches found'); return; }
-  if(!confirm(`Fix ${rows.length} customer(s)?`)) return;
-  let n = 0;
-  rows.forEach(r=>{
-    r.c.balance = round2(r.c.opening + r.st.net);
-    r.c.updatedAt = Date.now();
-    n++;
-  });
-  saveDB();
-  renderBalanceCheck();
-  renderCustomers();
-  toast(`${n} customer(s) fixed`);
-}
-function bcOpeningFor(r){
-  const inp = document.getElementById('bcOpen_' + r.c.id);
-  const v = inp ? parseFloat(inp.value) : NaN;
-  return isNaN(v) ? r.cand : round2(v);
-}
-function bcOpenChanged(id){
-  const inp = document.getElementById('bcOpen_' + id), out = document.getElementById('bcWant_' + id);
-  if(!inp || !out) return;
-  out.textContent = money(round2((parseFloat(inp.value)||0) + balanceStats(id).net));
-}
 function renderBalanceCheck(){
   const box = document.getElementById('balanceCheckBody');
   const rows = balanceCheckData();
   if(!rows.length){ box.innerHTML = '<div class="desc" style="font-size:12px; color:#7C8B8E">No customers yet.</div>'; return; }
   const auto = rows.filter(r=>r.state==='auto').length;
-  const match = rows.filter(r=>r.state==='match').length;
   const differs = rows.filter(r=>r.state==='differs').sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
   let html = `<div class="day-summary-row"><span class="k">Customers</span><span class="v">${rows.length}</span></div>
-    <div class="day-summary-row"><span class="k">Calculated automatically</span><span class="v">${auto}</span></div>
-    <div class="day-summary-row"><span class="k">Balance is correct, not yet switched</span><span class="v">${match}</span></div>
-    <div class="day-summary-row"><span class="k">Balance is wrong</span><span class="v" style="color:${differs.length?'var(--bad)':'var(--good)'}">${differs.length}</span></div>`;
-  if(match) html += `<button class="btn btn-outline btn-block" style="margin-top:10px" onclick="bcAcceptMatching()">Switch ${match} correct account${match===1?'':'s'} to automatic</button>`;
+    <div class="day-summary-row"><span class="k">Calculated forward</span><span class="v">${auto}</span></div>
+    <div class="day-summary-row"><span class="k">Mismatch</span><span class="v" style="color:${differs.length?'var(--bad)':'var(--good)'}">${differs.length}</span></div>`;
   if(differs.length){
     html += `<button class="btn btn-primary btn-block" style="margin-top:8px" onclick="bcFixAll()">Fix all ${differs.length} wrong accounts</button>`;
-    html += differs.map(r=>{
-      const hint = balanceHint(r.c.id, r.diff);
-      return `<div class="bc-row">
+    html += differs.map(r=>`
+      <div class="bc-row">
         <div class="bc-name">${escapeHtml(r.c.name)}</div>
         <div class="bc-line">App shows <b>${money(r.stored)}</b></div>
         <div class="bc-line">Top-ups ${money(r.st.topups)} - deliveries ${money(r.st.deliveries)} = ${money(r.st.net)}</div>
-        <div class="bc-line">Opening balance <input type="number" class="bc-input" id="bcOpen_${r.c.id}" value="${r.cand}" oninput="bcOpenChanged('${r.c.id}')"> &rarr; should be <b id="bcWant_${r.c.id}">${money(r.want)}</b></div>
-        <div class="bc-hint">Difference ${money(r.diff)}${hint?(' - '+hint):''}</div>
+        <div class="bc-line">Opening ${money(r.cand)} + ${money(r.st.net)} &rarr; should be <b>${money(r.want)}</b></div>
+        <div class="bc-hint">Difference ${money(r.diff)}</div>
         <div class="bc-btns">
           <button class="btn btn-primary btn-sm" onclick="bcFix('${r.c.id}')">Fix</button>
           <button class="btn btn-outline btn-sm" onclick="bcKeep('${r.c.id}')">Keep ${money(r.stored)}</button>
         </div>
-      </div>`;
-    }).join('');
-  } else if(!match){
-    html += `<div class="desc" style="font-size:12px; color:var(--good); margin-top:10px">All balances are calculated from the entries.</div>`;
+      </div>`).join('');
+  } else {
+    html += `<div class="desc" style="font-size:12px; color:var(--good); margin-top:10px">All balances match opening + top-ups - deliveries.</div>`;
   }
   box.innerHTML = html;
+}
+function runBalanceCheck(){ renderBalanceCheck(); }
+function bcFixOne(id){ bcFix(id); }
+function bcFixAllMismatched(){ bcFixAll(); }
+function bcOpenChanged(id){
+  const inp = document.getElementById('bcOpen_' + id), out = document.getElementById('bcWant_' + id);
+  if(!inp || !out) return;
+  out.textContent = money(round2((parseFloat(inp.value)||0) + balanceStats(id).net));
 }
 function bcAfterChange(){
   saveDB();
@@ -2731,32 +2788,28 @@ function bcAfterChange(){
   renderDeliveryTab();
 }
 function bcFix(id){
-  const r = balanceCheckData().find(x=>x.c.id===id); if(!r || r.state==='auto') return;
-  const opening = bcOpeningFor(r), want = round2(opening + r.st.net);
+  const r = balanceCheckData().find(x=>x.c.id===id); if(!r) return;
+  const opening = r.cand, want = r.want;
   if(!confirm(r.c.name + ': change balance to ' + money(want) + '?')) return;
   r.c.opening = opening; r.c.balance = want; r.c.updatedAt = Date.now();
   bcAfterChange(); toast(r.c.name + ' fixed');
 }
 function bcKeep(id){
-  const r = balanceCheckData().find(x=>x.c.id===id); if(!r || r.state==='auto') return;
+  const r = balanceCheckData().find(x=>x.c.id===id); if(!r) return;
   const opening = round2(r.stored - r.st.net);
-  if(!confirm(r.c.name + ': keep ' + money(r.stored) + '?')) return;
-  r.c.opening = opening; r.c.updatedAt = Date.now();
+  if(!confirm(r.c.name + ': keep ' + money(r.stored) + ' by setting opening to ' + money(opening) + '?')) return;
+  r.c.opening = opening; r.c.balance = r.stored; r.c.updatedAt = Date.now();
   bcAfterChange(); toast(r.c.name + ' kept');
 }
-function bcAcceptMatching(){
-  const rows = balanceCheckData().filter(r=>r.state==='match');
-  if(!rows.length) return;
-  rows.forEach(r=>{ r.c.opening = r.cand; r.c.updatedAt = Date.now(); });
-  bcAfterChange(); toast(rows.length + ' accounts switched');
-}
+function bcAcceptMatching(){ renderBalanceCheck(); }
 function bcFixAll(){
   const rows = balanceCheckData().filter(r=>r.state==='differs');
   if(!rows.length) return;
   if(!confirm('Fix ' + rows.length + ' accounts?')) return;
   rows.forEach(r=>{
-    const opening = bcOpeningFor(r);
-    r.c.opening = opening; r.c.balance = round2(opening + r.st.net); r.c.updatedAt = Date.now();
+    r.c.opening = r.cand;
+    r.c.balance = r.want;
+    r.c.updatedAt = Date.now();
   });
   bcAfterChange(); toast(rows.length + ' accounts fixed');
 }
@@ -2787,7 +2840,13 @@ function mergeDB(local, remote){
     (remote.customers||[]).forEach(x=>map[x.id]=x);
     (local.customers||[]).forEach(x=>{
       const existing = map[x.id];
-      if(!existing || (x.updatedAt||0) >= (existing.updatedAt||0)) map[x.id] = x;
+      if(!existing){ map[x.id]=x; return; }
+      const pick = ((x.updatedAt||0) >= (existing.updatedAt||0)) ? x : existing;
+      const other = (pick === x) ? existing : x;
+      if(typeof pick.opening !== 'number' && typeof other.opening === 'number'){
+        pick.opening = other.opening;
+      }
+      map[x.id] = pick;
     });
     merged.customers = Object.values(map);
   }
@@ -2820,7 +2879,6 @@ function setupPWA(){
 }
 function init(){
   if(!db.meta) db.meta = {deviceRole:'', driveEverConnected:false};
-  // Apply the corrected accounting equation to existing customers with a known opening balance.
   if(reconcileCustomerBalances(db)) saveDB();
   if(!db.reminders) db.reminders = [];
   if(!db.settings) db.settings = {};
@@ -2837,7 +2895,6 @@ function init(){
   setupPWA();
 }
 window.addEventListener('load', init);
-  // Auto-reload when a new service worker takes over
 if ('serviceWorker' in navigator) {
   let refreshing;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
