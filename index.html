@@ -578,7 +578,10 @@ nav.bottombar button.active .ic{transform:translateY(-1px);}
     <div class="section-title">Backup</div>
     <div class="card">
       <button class="btn btn-clay btn-block" style="margin-bottom:10px" onclick="exportExcel()">&#11015; Export Excel Report</button>
-      <button class="btn btn-outline btn-block" onclick="exportWhatsAppBackup()">&#128228; Share Backup File via WhatsApp</button>
+      <button class="btn btn-outline btn-block" style="margin-bottom:10px" onclick="exportWhatsAppBackup()">&#11015; Export JSON Backup</button>
+      <input type="file" id="restoreBackupInput" accept=".json,application/json" style="display:none" onchange="restoreBackupFile(event)">
+      <button class="btn btn-outline btn-block" onclick="document.getElementById('restoreBackupInput').click()">&#128260; Restore JSON Backup</button>
+      <div class="desc" style="margin-top:8px">Restore replaces the current app data and Google Drive data. Connect Google Drive before restoring.</div>
     </div>
   </section>
 
@@ -2501,7 +2504,93 @@ function exportWhatsAppBackup(){
   const a = document.createElement('a');
   a.href = url; a.download = `aavin_backup_${todayStr()}.json`;
   a.click();
-  toast('Backup file downloaded - share it via WhatsApp manually');
+  toast('JSON backup file downloaded to your device');
+}
+
+let restoreInProgress = false;
+function downloadSafetyBackup(data, suffix){
+  const blob = new Blob([JSON.stringify(data)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `aavin_before_restore_${todayStr()}_${suffix}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1500);
+}
+function restoreBackupFile(event){
+  const input = event && event.target;
+  const file = input && input.files && input.files[0];
+  if(!file) return;
+  if(restoreInProgress){ toast('Restore already in progress'); input.value=''; return; }
+  if(!accessToken){
+    toast('Connect Google Drive before restoring', true);
+    input.value='';
+    return;
+  }
+  if(file.size > 25 * 1024 * 1024){ toast('Backup is too large (maximum 25 MB)', true); input.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = async function(){
+    let restored;
+    try{
+      restored = JSON.parse(String(reader.result || ''));
+      if(!isValidDBShape(restored)) throw new Error('Required backup sections are missing or invalid');
+      if(!Array.isArray(restored.reminders)) restored.reminders = [];
+      if(!restored.settings || typeof restored.settings !== 'object' || Array.isArray(restored.settings)) restored.settings = {};
+      if(!restored.deleted || typeof restored.deleted !== 'object' || Array.isArray(restored.deleted)) restored.deleted = {};
+      if(!restored.meta || typeof restored.meta !== 'object' || Array.isArray(restored.meta)) restored.meta = {};
+      restored.meta.driveEverConnected = true;
+      restored.meta.restoreVersion = Date.now();
+    }catch(err){ toast('Invalid JSON backup: ' + err.message, true); input.value=''; return; }
+
+    const count = key => Array.isArray(restored[key]) ? restored[key].length : 0;
+    const summary = `Backup contents:\nProducts: ${count('products')}\nCustomers: ${count('customers')}\nSubscriptions: ${count('subscriptions')}\nDeliveries: ${count('deliveries')}\nReminders: ${count('reminders')}\n\nThis will REPLACE the data currently on this device AND the shared Google Drive database for all devices. A safety JSON copy of the current device data will be downloaded first. Continue?`;
+    if(!confirm(summary)){ input.value=''; return; }
+
+    restoreInProgress = true;
+    const previousDB = db;
+    const previousRaw = localStorage.getItem(DB_KEY);
+    const safetySuffix = String(Date.now());
+    try{
+      downloadSafetyBackup(previousDB, safetySuffix);
+      clearTimeout(autoSyncTimer);
+      clearInterval(periodicPullTimer);
+      db = restored;
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      const id = driveFileId || await driveFindFile();
+      const metadata = {name:DRIVE_FILE_NAME, parents:id?undefined:['appDataFolder']};
+      const boundary = '-------aavinrestore' + Date.now();
+      const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(db)}\r\n--${boundary}--`;
+      const url = id
+        ? `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=multipart`
+        : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+      const response = await driveFetch(url, {method:id?'PATCH':'POST', headers:{'Content-Type':`multipart/related; boundary=${boundary}`}, body});
+      if(!response.ok) throw new Error('Google Drive replacement failed: HTTP ' + response.status);
+      const result = await response.json();
+      if(!result.id) throw new Error('Google Drive did not confirm the replacement');
+      driveFileId = result.id;
+      lastSyncAt = Date.now();
+      syncPaused = false;
+      setSyncStatus(true);
+      refreshAllViews();
+      startPeriodicPull();
+      toast('Backup restored to this device and Google Drive');
+    }catch(err){
+      console.error('Restore failed', err);
+      db = previousDB;
+      try{
+        if(previousRaw === null) localStorage.removeItem(DB_KEY);
+        else localStorage.setItem(DB_KEY, previousRaw);
+      }catch(storageErr){ console.error('Could not roll back local storage', storageErr); }
+      refreshAllViews();
+      startPeriodicPull();
+      toast('Restore failed. Current device data was rolled back. Check Drive before retrying.', true);
+    }finally{
+      restoreInProgress = false;
+      input.value='';
+    }
+  };
+  reader.onerror = function(){ toast('Could not read the backup file', true); input.value=''; };
+  reader.readAsText(file);
 }
 
 /* ---------------------------------------------------------------
@@ -2629,13 +2718,24 @@ async function driveLoadAndMerge(silent){
       const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
       if(!res.ok) throw new Error('Drive read failed: ' + res.status);
       const remote = await res.json();
-      const before = JSON.stringify(db);
-      db = mergeDB(db, remote);
-      const changed = JSON.stringify(db) !== before;
-      if(changed){
+      const remoteRestoreVersion = Number(remote && remote.meta && remote.meta.restoreVersion) || 0;
+      const localRestoreVersion = Number(db && db.meta && db.meta.restoreVersion) || 0;
+      if(remoteRestoreVersion > localRestoreVersion){
+        // A deliberate restore happened on another device. Replace stale local data
+        // instead of merging it back into the restored shared database.
+        db = remote;
         localStorage.setItem(DB_KEY, JSON.stringify(db));
         refreshAllViews();
-        if(!silent) toast('Synced from Drive');
+        if(!silent) toast('A restored backup was applied from Google Drive');
+      }else{
+        const before = JSON.stringify(db);
+        db = mergeDB(db, remote);
+        const changed = JSON.stringify(db) !== before;
+        if(changed){
+          localStorage.setItem(DB_KEY, JSON.stringify(db));
+          refreshAllViews();
+          if(!silent) toast('Synced from Drive');
+        }
       }
       await driveSave();
     } else {
